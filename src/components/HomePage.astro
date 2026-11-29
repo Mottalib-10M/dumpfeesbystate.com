@@ -96,7 +96,8 @@ const matSites = E.mattressPriceSites().sort((a, b) => a.mattress! - b.mattress!
 const sdCd = sd.cd!.perTon;
 ---
 <PageLayout title="Dump Fees by State 2026: Landfill Cost Calculator by Load" description="Dump fees by state for 2026: what your car or pickup load costs at a public landfill or transfer station, from its own fee schedule, with mattresses and tires." lang={lang} jsonLd={jsonLd} faqs={faqs}>
-  <header class="mb-3">
+  <Fragment slot="bandeau">
+  <header>
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">Dump fees by state: what your load will cost at a public landfill</h1>
     <p class="mt-2 text-base text-navy-800 sm:text-lg">Dump fees by state, for a pickup with {h.num(DEF.lbs)} lbs of household junk: <strong>{fee(defPay.e.total as number)} to {fee(defHi.e.total as number)}</strong> at the {n} public dumps we checked in {stateCodes.length} states. No ZIP code, no phone number.</p>
     {/* Doors by need, before the form (brief of 2026-11-10, rule 2): the testers' first question was the couch,
@@ -109,14 +110,15 @@ const sdCd = sd.cd!.perTon;
       <li><a href="#which-dump" class="block h-full rounded-lg border border-accent-500 bg-accent-50 px-3 py-1.5 font-semibold text-accent-800">State not listed →<span class="block font-normal text-navy-800">Your price in 3 steps</span></a></li>
     </ul>
   </header>
-  <div data-outil id="calculator" class="mb-4 scroll-mt-20"><Tool tool={{ kind: 'dump' }} primary={true} /></div>
+  <div data-outil id="calculator" class="mt-4 scroll-mt-20"><Tool tool={{ kind: 'dump' }} primary={true} /></div>
+  </Fragment>
   <nav aria-labelledby="areas-title" class="mb-4 text-sm">
     <p id="areas-title" class="font-semibold text-navy-900">The full price list of your area, all {stateCodes.length} states</p>
     <p class="text-navy-700">Not a waste hauler or a landfill operator: every fee comes from the site’s own price list.</p>
     <ul class="mt-1 space-y-1">{areaByState.map((x) => <li><span class="text-navy-800">{x.name}:</span> {[...x.pages, ...x.calc].map((pg, i) => <>{i > 0 ? ' · ' : ''}<a href={pg.href} class="text-accent-700 underline underline-offset-2">{pg.label}</a></>)}</li>)}</ul>
     <p class="mt-1 text-navy-700">No price list read yet for Los Angeles County, the San Francisco Bay Area, Houston, Chicago or New York City (our New York site is in Binghamton).</p>
   </nav>
-  <section id="which-dump" aria-labelledby="which-dump-title" class="mb-6 border-l-2 border-navy-300 pl-3 text-sm">
+  <section id="which-dump" aria-labelledby="which-dump-title" class="mb-6 rounded-lg border border-navy-200 bg-navy-50 px-4 py-3 text-sm">
     <h2 id="which-dump-title" class="text-base font-semibold text-navy-900">Not in our list? Find your price in 3 steps</h2>
     <ol class="mt-1 list-decimal space-y-1 pl-5 text-navy-800">
       <li>Find the public site of your county in the <a href={route('landfills-by-state', lang)} class="text-accent-700 underline underline-offset-2">list of landfills by state</a>, or search for your county’s name with “landfill” or “transfer station” (a drop-off site that trucks the waste on to a landfill).</li>

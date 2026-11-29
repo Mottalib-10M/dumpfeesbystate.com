@@ -14,7 +14,7 @@ const kief = h.tot('sac-nars', { freon: 3 });
 const sea = h.F('seattle');
 ---
 <PageLayout title="Dump Fees by State Method: Schedules, EPA Data and Limits" description="How Dump Fees by State reads landfill fee schedules, applies minimums, flat rates and item fees to a load, turns volume to weight and builds its landfill list." lang={lang} jsonLd={[articleSchema({ title: 'How the fees are read and priced', description: 'Method of Dump Fees by State', path: route('method', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Method', path: route('method', lang) }])]} breadcrumbs={[{ label: 'Method' }]}>
-  <header class="mb-6"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Dump Fees by State method: how each fee is read and priced</h1></header>
+  <header slot="bandeau"><p class="kicker">Method</p><h1 class="mt-1 text-3xl font-bold text-navy-900 md:text-4xl">Dump Fees by State method: how each fee is read and priced</h1></header>
   <div class="prose prose-slate max-w-none">
     <p>Every calculator on Dump Fees by State calls one engine of pure functions, fed by three files: the fee file of {E.FACILITIES.length} public schedules, the parameter file of EPA and IRS factors, and the landfill list built by a script from the EPA database. No fee is typed into a page. The fee pages were read on {displayDate(P.retrieved_at, 'en-US')}. Updates are made by hand; nothing is fetched automatically.</p>
 

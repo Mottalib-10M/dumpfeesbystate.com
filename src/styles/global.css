@@ -200,3 +200,17 @@ footer a:hover { color:#fff !important; }
 footer [class*="bg-"] { background:transparent !important; }
 /* pages à propos, méthode, légales : espace entre le bandeau du titre et le texte */
 main > div > header:has(> h1) + .prose { margin-top:1.5rem; }
+/* Bandeau unique (recette du 2026-11-28) : fil d'Ariane, titre, chapeau et simulateur dans un seul conteneur peint [data-bandeau],
+   sur toutes les pages. Avant : bandeau sur l'accueil seulement (pages intérieures au titre sur fond clair). */
+main [data-bandeau] { background:#0A3161; }
+main [data-bandeau] :is(a,span,li,p,h1,time,small,strong,em,div):not([data-outil],[data-outil] *) { color:#fff !important; }
+main [data-bandeau] [data-outil] { color:var(--color-navy-900); }
+main [data-bandeau] .kicker { color:#F3B4C4 !important; }
+main [data-bandeau] a:not([data-outil] *):not([class~="block"]) { text-decoration:underline; text-decoration-color:currentColor; text-decoration-thickness:1px; text-underline-offset:3px; }
+main [data-bandeau] h1 { letter-spacing:-0.02em; }
+main [data-bandeau] > div { padding-bottom:1.75rem; }
+/* Page qui s'ouvre sur une section grise (à propos, légales) : elle colle au bandeau, sans ruban blanc entre les deux. */
+main > [data-bandeau] + div:has(> div.prose:first-child) { padding-top:0 !important; }
+/* Simulateur à deux colonnes : la colonne courte suit la lecture au lieu de laisser un grand vide dessous. Écran assez haut seulement. */
+@media (min-width: 1024px) and (min-height: 720px) { main .grid > :is(form, [aria-live]) { position: sticky; top: 6rem; align-self: start; } }
+main [data-bandeau] [data-outil] .rechner { margin-bottom:0; }
