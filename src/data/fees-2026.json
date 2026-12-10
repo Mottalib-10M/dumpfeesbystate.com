@@ -11,6 +11,7 @@
    "operator": "Salt Lake County (public)",
    "kind": "landfill",
    "url": "https://www.saltlakecounty.gov/landfill/pricing/",
+   "read": "2026-12-10",
    "effective": null,
    "effectiveText": "no date printed on it",
    "flat": {
@@ -102,6 +103,7 @@
    "operator": "City of San Diego Environmental Services (public)",
    "kind": "landfill",
    "url": "https://www.sandiego.gov/sites/default/files/2024-06/simplified-fee-schedule.pdf",
+   "read": "2026-12-10",
    "effective": "2026-07-01",
    "effectiveText": "effective July 1, 2026 through June 30, 2027",
    "flat": {
@@ -148,6 +150,7 @@
    "operator": "Seattle Public Utilities (public)",
    "kind": "transfer",
    "url": "https://www.seattle.gov/utilities/your-services/collection-and-disposal/transfer-stations/rates",
+   "read": "2026-12-10",
    "effective": "2026-04-01",
    "effectiveText": "rates as of April 1, 2026",
    "perTon": 174,
@@ -177,6 +180,7 @@
    "operator": "King County Solid Waste Division (public)",
    "kind": "transfer",
    "url": "https://content.govdelivery.com/accounts/WAKING/bulletins/3f43a3b",
+   "read": "2026-12-10",
    "effective": "2026-01-01",
    "effectiveText": "2026 rates, effective January 1, 2026, approved by the King County Council on September 16, 2025",
    "perTon": 243.38,
@@ -206,6 +210,7 @@
    "operator": "City of Phoenix Public Works (public)",
    "kind": "transfer",
    "url": "https://www.phoenix.gov/administration/departments/publicworks/about-us/transfer-stations.html",
+   "read": "2026-12-10",
    "effective": null,
    "effectiveText": "no date printed on it",
    "perTon": 55,
@@ -231,6 +236,7 @@
    "operator": "Orange County Utilities, Solid Waste (public)",
    "kind": "landfill",
    "url": "https://ocfl.net/WaterGarbageRecycling/LandfillandTransferStations.aspx",
+   "read": "2026-12-10",
    "effective": "2026-10-01",
    "effectiveText": "effective October 1, 2026",
    "perTon": 56.4,
@@ -260,6 +266,7 @@
    "operator": "OC Waste & Recycling (public)",
    "kind": "landfill",
    "url": "https://www.oclandfills.com/landfills/landfill-fees",
+   "read": "2026-12-10",
    "effective": "2026-07-01",
    "effectiveText": "effective July 1, 2026 through June 30, 2027",
    "flat": {
@@ -288,6 +295,7 @@
    "operator": "Sacramento County Waste Management & Recycling (public)",
    "kind": "landfill",
    "url": "https://wmr.saccounty.gov/content/wmr/us/en/county-facilities/kiefer-landfill/fees.html",
+   "read": "2026-12-10",
    "effective": "2026-01-01",
    "effectiveText": "effective January 1, 2026",
    "flat": {
@@ -307,6 +315,17 @@
    "tire": 10,
    "tireFree": 4,
    "tireMax": 8,
+   "next": {
+    "effective": "2027-01-01",
+    "url": "https://wmr.saccounty.gov/content/wmr/us/en/county-facilities/kiefer-landfill/fees.html",
+    "flat": {
+     "car": 15,
+     "pickup": 40
+    },
+    "minCharge": 50,
+    "perTon": 64.1,
+    "note": "2027 to 2031 vehicle fees and 2027 weighed fees on the county fee page: cars $15, minivans and SUVs $25, pickups $40, large vans $50; minimum $50, $64.10 a ton"
+   },
    "notes": [
     "Vehicles with trailers, box trucks and loads with 9 or more tires are weighed.",
     "Up to 2 large appliances a day and mattresses from non-business loads: no fee.",
@@ -322,6 +341,7 @@
    "operator": "Sacramento County Waste Management & Recycling (public)",
    "kind": "transfer",
    "url": "https://wmr.saccounty.gov/content/wmr/us/en/county-facilities/north-area-recovery-station/fees.html",
+   "read": "2026-12-10",
    "effective": "2026-01-01",
    "effectiveText": "effective January 1, 2026",
    "flat": {
@@ -341,6 +361,17 @@
    "tire": 10,
    "tireFree": 4,
    "tireMax": 8,
+   "next": {
+    "effective": "2027-01-01",
+    "url": "https://wmr.saccounty.gov/content/wmr/us/en/county-facilities/north-area-recovery-station/fees.html",
+    "flat": {
+     "car": 15,
+     "pickup": 45
+    },
+    "minCharge": 55,
+    "perTon": 93.95,
+    "note": "2027 to 2031 vehicle fees and 2027 weighed fees on the county fee page: cars $15, minivans and SUVs $25, pickups $45, large vans $55; minimum $55, $93.95 a ton"
+   },
    "notes": [
     "A pickup with trash and three refrigerators pays $40 + $40 = $80 (the county's own example).",
     "Up to 2 large appliances a day and non-business mattresses: no fee."
@@ -374,6 +405,7 @@
    "operator": "Fairfax County Public Works (public)",
    "kind": "transfer",
    "url": "https://www.fairfaxcounty.gov/publicworks/sites/publicworks/files/Assets/documents/residential-waste-disposal-rates-fy2027.pdf",
+   "read": "2026-12-10",
    "effective": "2026-07-01",
    "effectiveText": "residential rates for July 1, 2026 to June 30, 2027",
    "perTon": 98,
@@ -453,6 +485,7 @@
    "operator": "City of Dallas Sanitation Services (public)",
    "kind": "landfill",
    "url": "https://dallascityhall.com/departments/sanitation/Pages/FY%202026-27%20Rate%20Changes.aspx",
+   "read": "2026-12-10",
    "effective": "2026-10-01",
    "effectiveText": "FY 2026-27 rates, effective October 1, 2026",
    "perTon": 45.78,
@@ -473,6 +506,7 @@
    "operator": "San Bernardino County Solid Waste Management (public)",
    "kind": "landfill",
    "url": "https://dpw.sbcounty.gov/solid-waste-management/fees/",
+   "read": "2026-12-10",
    "effective": "2023-07-01",
    "effectiveText": "pricing effective July 1, 2023, still the schedule posted on November 7, 2026",
    "smallLoad": {
@@ -591,9 +625,10 @@
    "operator": "Larimer County Solid Waste (public)",
    "kind": "landfill",
    "url": "https://www.larimer.gov/solidwaste/landfill-fees",
+   "read": "2026-12-10",
    "via": "WebFetch (the page refuses curl)",
    "effective": "2026-01-01",
-   "effectiveText": "2026 fee schedule (2027 rates proposed, pending approval)",
+   "effectiveText": "2026 fee schedule (2027 schedule approved)",
    "flat": {
     "car": 20,
     "pickup": 37
@@ -608,6 +643,15 @@
    "mattress": 40,
    "freon": 36,
    "tire": 7.5,
+   "next": {
+    "effective": "2027-01-01",
+    "url": "https://www.larimer.gov/sites/default/files/2027approved-fees_1.pdf",
+    "flat": {
+     "car": 21,
+     "pickup": 37
+    },
+    "note": "2027 approved fee schedule (updated December 1, 2026): cars $21; small pickups, SUVs and passenger vans $30; medium pickups and cargo vans $37; large pickups $43; mattresses $40, appliances with Freon $36, tires $7.50 unchanged"
+   },
    "notes": [
     "Car, SUV or passenger van $20; pickup or cargo van $37.",
     "Mattresses and box springs $40 each (recycled).",

@@ -5,7 +5,8 @@ import { route } from '../../i18n/routes';
 import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
 import { displayDate } from '../../lib/format';
 import { PAGES } from '../../lib/guides';
-import { FACILITIES } from '../../lib/engine/fees';
+import { FACILITIES, READ_ON, readOn } from '../../lib/engine/fees';
+const lastRead = FACILITIES.map(readOn).sort().at(-1)!;
 import { LMOP } from '../../lib/lmop';
 const lang = 'en';
 const n = PAGES.length + 3;
@@ -19,13 +20,13 @@ const n = PAGES.length + 3;
     <p>Search for the cost of going to the dump and most pages give a national range with no source, then ask for a ZIP code so that a hauler or a dumpster company can call. The real prices exist: counties, cities and public waste authorities publish their gate rates, minimum charges and item fees. But each one does it in its own format, on its own page, and nobody had set them side by side or priced a given load on them.</p>
     <p>So this site reads those schedules one by one, notes the date each gives, and turns them into a calculator that shows which line applies to your load. We print no fee we have not read on the operator’s own page, and no dumpster prices, because none are published.</p>
     <h2>Where the figures come from</h2>
-    <p>{FACILITIES.length} fee schedules from public landfills, transfer stations and a drop-off center, read on {displayDate(LAST_UPDATED, 'en-US')}; the EPA’s Landfill Methane Outreach Program database for the {LMOP.open.toLocaleString('en-US')} open landfills on its list; the EPA’s volume-to-weight factors; the IRS mileage rate. The <a href={route('method', lang)}>method page</a> gives every rule and every limit.</p>
+    <p>{FACILITIES.length} fee schedules from public landfills, transfer stations and a drop-off center, first read on {displayDate(READ_ON, 'en-US')} and reread since; the EPA’s Landfill Methane Outreach Program database for the {LMOP.open.toLocaleString('en-US')} open landfills on its list; the EPA’s volume-to-weight factors; the IRS mileage rate. The <a href={route('method', lang)}>method page</a> gives every rule and every limit.</p>
     <h2>What we are not</h2>
     <p>We are not a waste hauler, a landfill operator, a dumpster company or a government agency. We do not take bookings or payments, and we have no link with any facility listed. What a site accepts, when it is open and what it charges on the day are decided by its operator; its current schedule always prevails over ours.</p>
     <h2>How the site is paid for</h2>
     <p>It is free and needs no account, no e-mail and no phone number. We take no commission and pass no details to anyone. If advertising is added one day it will never sit above a calculator, and it cannot use what you type, because nothing you type leaves your browser.</p>
     <h2>Tell us when a fee has changed</h2>
     <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with the site and the link to its current schedule. The <a href={route('editorial', lang)}>editorial policy</a> explains how a correction is made. The site has {n} indexed pages, listed in the footer.</p>
-    <p class="text-sm text-navy-600">Fees last read on <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, 'en-US')}</time>.</p>
+    <p class="text-sm text-navy-600">Fees last read on <time datetime={lastRead}>{displayDate(lastRead, 'en-US')}</time>.</p>
   </div>
 </PageLayout>

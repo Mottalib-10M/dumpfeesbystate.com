@@ -29,7 +29,7 @@ const freeTag = (e: E.Estimate) => (E.isFreeResident(e) ? ' (free resident load)
 const fac = (v: number) => pick(E.DUMPS, v);
 const base = (o: Partial<Load>): Load => ({ vehicle: 'pickup', lbs: 300, material: 'trash', mattresses: 0, tires: 0, freon: 0, resident: true, ...o });
 const total = (f: Facility, L: Load) => E.estimate(f, L).total;
-const effNote = (f: Facility) => `${E.priceListLine(f)}, checked on ${displayDate(E.READ_ON, 'en-US')}.`;
+const effNote = (f: Facility) => `${E.priceListLine(f)}, checked on ${displayDate(E.readOn(f), 'en-US')}.`;
 /** Weight of “a pickup load of trash” everywhere on the site: the main calculator's default (naive test, 4th round). */
 export const PICKUP_LBS = 600;
 /** Example of the dumpster comparison: two pickup loads (naive test, 2026-11-09: 3,000 lbs was far from a couch, a mattress and some debris). */

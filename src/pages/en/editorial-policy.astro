@@ -2,9 +2,9 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
 import { route } from '../../i18n/routes';
-import { FACILITIES } from '../../lib/engine/fees';
+import { FACILITIES, READ_ON } from '../../lib/engine/fees';
 import { displayDate } from '../../lib/format';
-const LAST_UPDATED_TEXT = displayDate(LAST_UPDATED, 'en-US');
+const LAST_UPDATED_TEXT = displayDate(READ_ON, 'en-US');
 const lang = 'en';
 ---
 <PageLayout title={`Editorial policy of ${SITE_NAMES[lang]}: sources, tests, corrections`} description="Which official fee pages and EPA files Dump Fees by State uses, why it prints no private or dumpster prices, how the fee engine is tested and how errors are fixed." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
@@ -20,7 +20,7 @@ const lang = 'en';
     </ul>
     <h2>What we refuse to print</h2><p>Fees we have not read on the operator’s own page, national averages from private reports, and dumpster or junk removal prices, for which no public price list exists. A place without a published schedule gets no figure: the site gives the method and the link instead. We do not copy text from the schedules; we read the amounts and the rules and link to the page.</p>
     <h2>Testing</h2><p>Every build runs the engine tests: loads worked by hand on each kind of schedule (flat rates, weight bands, minimum charges, hard-to-handle rates, resident allowances, free tires and appliances), the Sacramento County example printed on its own page, the EPA conversion of a volume to a weight, and the count of open landfills in the EPA file. A failing test stops the build.</p>
-    <h2>Review cycle</h2><p>Every schedule was read on {LAST_UPDATED_TEXT}, manual update. Public bodies usually change their rates on January 1, July 1 or October 1, and each schedule on the site shows its own effective date, so a reader can tell when it may have moved.</p>
+    <h2>Review cycle</h2><p>Every schedule was first read on {LAST_UPDATED_TEXT} and is reread by hand; each one shows the day it was last read. Public bodies usually change their rates on January 1, July 1 or October 1, and each schedule on the site shows its own effective date, so a reader can tell when it may have moved.</p>
     <h2>Corrections</h2>
     <ol><li>We open the official page again.</li><li>We correct the data file or the engine and add a test for the case.</li><li>The pages rebuild and show the new date.</li></ol>
     <p>Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Published by {AUTHOR_NAME}.</p>

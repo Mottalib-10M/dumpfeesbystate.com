@@ -27,13 +27,17 @@ export interface Facility {
   bags?: Array<{ max: number; fee: number }>;
   mattress?: number; freon?: number; freonFree?: number; freonNote?: string;
   tire?: number; tireMode?: 'each' | 'load'; tireFree?: number; tireMax?: number;
-  next?: { effective: string; url: string; minCharge?: number; perTon?: number; note: string };
+  next?: { effective: string; url: string; flat?: ByVehicle; minCharge?: number; perTon?: number; note: string };
+  /** Day this site's price list was last read, when later than the file-wide `read`. */
+  read?: string;
   /** Who answers Yes or No to “You live in the area it serves”, in the site's own terms. */
   residentHelp?: string;
   notes: string[];
 }
 export const FACILITIES = RAW.facilities as Facility[];
 export const READ_ON = RAW.read;
+/** Day this site's price list was last read. */
+export const readOn = (f: Facility) => f.read ?? READ_ON;
 /** Facilities that take household trash (the Austin drop-off center does not). */
 export const DUMPS = FACILITIES.filter((f) => !f.noTrash);
 /**

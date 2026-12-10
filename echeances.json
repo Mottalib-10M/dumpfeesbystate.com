@@ -1,0 +1,8 @@
+[
+  {"page": "/en/seattle-dump-fees/", "chiffre": "King County 2027 en vigueur : min $43.50, $264.01/t (promouvoir next en tarif courant, retirer « in 2026 » et « before the new year »)", "source": "https://content.govdelivery.com/accounts/WAKING/bulletins/4298929", "relireLe": "2027-01-02"},
+  {"page": "/en/sacramento-dump-fees/", "chiffre": "Kiefer et NARS 2027 en vigueur (voiture $15, pickup $40/$45, min $50/$55, $64.10/$93.95 la tonne) : promouvoir next", "source": "https://wmr.saccounty.gov/content/wmr/us/en/county-facilities/kiefer-landfill/fees.html et north-area-recovery-station/fees.html", "relireLe": "2027-01-02"},
+  {"page": "/en/", "chiffre": "Larimer County 2027 en vigueur (voiture $21, pickup moyen $37) : promouvoir next, effectiveText et libellé de source", "source": "https://www.larimer.gov/sites/default/files/2027approved-fees_1.pdf", "relireLe": "2027-01-02"},
+  {"page": "/en/dumpster-vs-dump-run/", "chiffre": "Taux kilométrique IRS 2027", "source": "https://www.irs.gov/tax-professionals/standard-mileage-rates", "relireLe": "2026-12-31"},
+  {"page": "/en/seattle-dump-fees/", "chiffre": "Tarifs Seattle SPU au 1er avril 2027", "source": "https://www.seattle.gov/utilities/your-services/collection-and-disposal/transfer-stations/rates", "relireLe": "2027-03-15"},
+  {"page": "/en/", "chiffre": "Grilles d'exercice au 1er juillet 2027 (San Diego, Orange County CA, Fairfax, Tucson, Riverside)", "source": "url de chaque site dans src/data/fees-2026.json", "relireLe": "2027-06-15"}
+]

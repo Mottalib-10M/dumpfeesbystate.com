@@ -10,7 +10,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-11-07';
+// Date du dernier vrai changement, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2).
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of US landfill and transfer station fee tables built from county and city fee schedules and EPA data"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners publishes Dump Fees by State. We read the published tipping-fee schedules of county, city and authority landfills and transfer stations one by one, note the effective date and the page we read, and turn them into a load-by-load estimate. The landfill list comes from the EPA Landfill Methane Outreach Program database. We are not a waste hauler or a landfill operator, we rent no dumpster, and we ask for no phone number or e-mail."};

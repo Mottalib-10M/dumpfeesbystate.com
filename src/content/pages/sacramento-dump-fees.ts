@@ -24,7 +24,7 @@ export default definePage({
     { q: 'When does Sacramento County weigh a load?', a: 'Vehicles with trailers and box trucks are weighed and pay the per-ton rate with a minimum charge, and so are loads with nine or more tires. Cars, SUVs, vans and pickups without a trailer pay the flat rate for their type. Yard waste is weighed separately at its own rate.' },
   ],
   body: (h) => {
-    const n = h.F('sac-nars');
+    const n = h.F('sac-nars'); const k27 = h.F('sac-kiefer').next!; const n27 = n.next!;
     return `
 <h2>Kiefer Landfill, the Sacramento County dump</h2>
 ${h.schedule('sac-kiefer')}
@@ -32,6 +32,8 @@ ${h.schedule('sac-kiefer')}
 ${h.schedule('sac-nars')}
 <p>The county gives its own example on the North Area page: a pickup with trash and three refrigerators pays ${h.fee(n.flat!.pickup!)} for the vehicle and ${h.fee(n.freon!)} for the third appliance, the first two being free, ${h.fee(h.tot('sac-nars', { freon: 3 }))} in all. The calculator reproduces that sum exactly, which is one of the tests the site runs on every build.</p>
 <p>Green waste is the exception to Sacramento’s low prices. Weighed at ${h.fee(h.F('sac-kiefer').yard!.perTon!)} a ton with a minimum of ${h.fee(h.F('sac-kiefer').yard!.min!)} at Kiefer, a pickup of branches costs more than a pickup of trash at the flat rate. A curbside green waste service, where your hauler offers one, is the better route for regular yard work. Fees are reset on January 1; the ${h.fl('sac-kiefer', 'county fee page')} has the current schedule.</p>
+<h2>Sacramento dump fees in 2027</h2>
+<p>The county has already published its vehicle fees from January 1, 2027 to December 31, 2031. A car pays ${h.fee(k27.flat!.car!)} at both sites instead of ${h.fee(h.F('sac-kiefer').flat!.car!)}, minivans and SUVs ${h.fee(25)}. A pickup pays ${h.fee(k27.flat!.pickup!)} at Kiefer and ${h.fee(n27.flat!.pickup!)} at North Area, ${h.fee(5)} more than in 2026. Weighed loads pay ${h.fee(k27.perTon!)} a ton with a ${h.fee(k27.minCharge!)} minimum at Kiefer, and ${h.fee(n27.perTon!)} a ton with a ${h.fee(n27.minCharge!)} minimum at North Area. The weighed rates rise again in the following years, as listed on the ${h.fl('sac-nars', 'North Area fee page')}. The calculator above uses the 2026 rates until December 31, 2026.</p>
 `;
   },
 });

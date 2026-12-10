@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import SelectField from '../ui/SelectField';
 import Toggle from '../ui/Toggle';
-import { DUMPS, READ_ON, facilityLabel, VEHICLE_LABEL, MATERIAL_LABEL, EXAMPLE_ID, DENSITY, cubicYards, estimate, compare, missingText, rankInState, isFreeResident, mixedLoad, freeCondition, priceListLine, hasResidentRule, residentHelp, noMattressRule, couchRule, type Vehicle, type Material, type Estimate, type Facility } from '../../lib/engine/fees';
+import { DUMPS, readOn, facilityLabel, VEHICLE_LABEL, MATERIAL_LABEL, EXAMPLE_ID, DENSITY, cubicYards, estimate, compare, missingText, rankInState, isFreeResident, mixedLoad, freeCondition, priceListLine, hasResidentRule, residentHelp, noMattressRule, couchRule, type Vehicle, type Material, type Estimate, type Facility } from '../../lib/engine/fees';
 import { savedDump, saveDump } from '../../lib/choice';
 import { STATE_NAMES } from '../../lib/states';
 import { formatMoney, formatNumber, displayDate } from '../../lib/format';
@@ -197,7 +197,7 @@ export default function DumpCalc(p: Props) {
             {mix && <span className="block"><strong className="font-semibold">Junk and debris together:</strong> {mix.apart != null ? 'no price list says which way the gate charges it, so plan for the higher figure and ask at the gate.' : 'this price list has no separate debris rate, so the whole trip is priced as trash. Ask at the gate whether it takes debris.'}</span>}
             {material === 'trash' && !mix && f.cd && <span className="block"><strong className="font-semibold">Remodel debris too?</strong> Type its weight in “Remodel debris in the same trip” above: the price is shown both ways the gate may charge it.</span>}
           </div>}
-          <p className="mt-2 text-xs text-navy-700">{priceListLine(f)}, checked on {displayDate(READ_ON, 'en-US')} on <a href={f.url} target="_blank" rel="nofollow noopener noreferrer" className="underline">the official page</a>. {f.notes[0]}</p>
+          <p className="mt-2 text-xs text-navy-700">{priceListLine(f)}, checked on {displayDate(readOn(f), 'en-US')} on <a href={f.url} target="_blank" rel="nofollow noopener noreferrer" className="underline">the official page</a>. {f.notes[0]}</p>
           {(area || p.versusHref) && <p className="mt-2 flex flex-col gap-1 text-sm">{area && <a href={area} className="text-accent-700 underline underline-offset-2">Full price list of this site</a>}{p.versusHref && <a href={p.versusHref} className="text-accent-700 underline underline-offset-2">No truck? Compare a rental with a junk removal quote</a>}</p>}
         </div>
       </div>
