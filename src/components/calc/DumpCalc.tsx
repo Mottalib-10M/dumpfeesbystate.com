@@ -12,7 +12,7 @@ import { DUMPS, readOn, facilityLabel, VEHICLE_LABEL, MATERIAL_LABEL, EXAMPLE_ID
 import { savedDump, saveDump } from '../../lib/choice';
 import { STATE_NAMES } from '../../lib/states';
 import { formatMoney, formatNumber, displayDate } from '../../lib/format';
-import { readParams, num, str, updateURL } from '../../lib/url-state';
+import { readParams, num, str, updateURL, lienPartage } from '../../lib/url-state';
 
 interface Props { facility?: string; debris?: number; vehicle?: Vehicle; lbs?: number; material?: Material; mattresses?: number; bulky?: number; tires?: number; freon?: number; methodHref: string; weightHref?: string; idPrefix?: string;
   /** Dumpster or junk removal comparison, for a reader without a truck. */
@@ -103,7 +103,7 @@ export default function DumpCalc(p: Props) {
   const mix = useMemo(() => (dbr > 0 ? mixedLoad(f, load, dbr) : null), [f, vehicle, lbs, material, mattresses, bulky, tires, freon, resident, dbr]);
   const all = useMemo(() => compare(listLoad), [vehicle, lbs, material, mattresses, bulky, tires, freon, resident, dbr]);
   const rank = rankInState(f, all);
-  const share = () => { try { navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
+  const share = () => { try { navigator.clipboard.writeText(lienPartage()); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard refused */ } };
   const id = (x: string) => `${p.idPrefix ?? 'dc'}-${x}`;
   const others = all.filter((x) => x.f.id !== f.id);
   // Every other site of the state (naive test, 2026-11-10: “the highest of the 6 California sites” above a list of 4).
